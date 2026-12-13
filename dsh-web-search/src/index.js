@@ -9,7 +9,8 @@
  * and friends) that the gateway runs server-side. The search therefore rides
  * the user's selected provider and credential, and its own quota.
  *
- * Requires dsh 0.2.x; see `engines.dsh` in package.json. Settings ARE the
+ * Requires dsh `>=0.2.0-rc.2 <0.4.0`; see `engines.dsh` in package.json.
+ * Settings ARE the
  * plugin's own Config entry on that line: the loader parses the fields marked
  * volatile() in config.js into stable references, mutates them in place when a
  * settings write lands, and the provider reads through them on every search -

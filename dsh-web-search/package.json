@@ -1,7 +1,7 @@
 {
   "name": "dsh-web-search",
-  "version": "0.3.5",
-  "description": "DSH plugin (dsh 0.2.x, tested on 0.2.2-rc.3): a ctx.web search provider that searches with the session's currently selected model and its gateway-native search tool (vercel:perplexity_search and friends), replacing the model-hardcoded built-in DeepSeek search provider.",
+  "version": "0.3.6",
+  "description": "DSH plugin (dsh 0.2.x / 0.3.x, tested on 0.3.0-rc.1): a ctx.web search provider that searches with the session's currently selected model and its gateway-native search tool (vercel:perplexity_search and friends), replacing the model-hardcoded built-in DeepSeek search provider.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
@@ -28,7 +28,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.0-rc.2 <0.3.0"
+    "dsh": ">=0.2.0-rc.2 <0.4.0"
   },
   "scripts": {
     "link-runtime": "node tools/link-harness-runtime.mjs",
@@ -65,7 +65,7 @@
     "@deepseek-ai/dsh-launch-environment": "*",
     "@deepseek-ai/dsh-web": "*",
     "@deepseek-ai/schemastery": "*",
-    "react": "^18.2.0"
+    "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-credentials": {

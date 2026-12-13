@@ -21,9 +21,12 @@ This plugin registers a search provider with the id `clinepass`, which:
 
 Searching runs on your ClinePass (or any OpenAI-compatible gateway) quota, never touches the official DeepSeek key, and adds nothing to the main conversation's context.
 
-> **0.3.3**: dsh 0.2.x only (`engines.dsh = >=0.2.0-rc.2 <0.3.0`, verified on 0.2.2-rc.1); the 0.1.x branches are gone;
-> implements the optional `ready()` the 0.2.2 web seam added; and a `web.searchProvider` that points elsewhere is no longer silent
-> (see "Limits and caveats").
+> **0.3.6**: accepts dsh 0.3.x — `engines.dsh = >=0.2.0-rc.2 <0.4.0`, verified on **0.3.0-rc.1** (the `ctx.web` seam,
+> `settings.configure`, `ctx.slots`, and the three `@deepseek-ai/*` exports this plugin imports are unchanged there); the `react`
+> peer is `^19.3.1` because the 0.3 client module table serves React 19.
+>
+> **0.3.3**: the 0.1.x branches are gone; implements the optional `ready()` the 0.2.2 web seam added; and a `web.searchProvider`
+> that points elsewhere is no longer silent (see "Limits and caveats").
 
 ## Why this needs a config change, not just an install
 
@@ -45,9 +48,10 @@ The built-in `web-search-deepseek` stays mounted (just not selected), so you can
 
 ## Install
 
-This plugin supports **dsh 0.2.x only**: `package.json` declares `engines.dsh = ">=0.2.0-rc.2 <0.3.0"` (prereleases take part
-in the range), and it is verified on **0.2.2-rc.1**. The 0.1.x compatibility branches were removed in 0.3.3. The launcher enforces
-that range at install and at activation, so a plugin that could not run is refused instead of half-installed.
+This plugin supports **dsh 0.2.x and 0.3.x**: `package.json` declares `engines.dsh = ">=0.2.0-rc.2 <0.4.0"` (prereleases take part
+in the range), and it is verified on **0.3.0-rc.1**, earlier on **0.2.2-rc.1**. The 0.1.x compatibility branches were removed in
+0.3.3. The launcher enforces that range at install and at activation, so a plugin that could not run is refused instead of
+half-installed.
 
 ### With the built-in plugin manager (recommended)
 
