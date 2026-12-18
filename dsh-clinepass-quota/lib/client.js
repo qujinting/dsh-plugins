@@ -1,9 +1,7 @@
 // dsh-clinepass-quota — 浏览器半边。
 //
-// 两个落点，共用一个主体：
-//
-//   * **设置 → ClinePass 额度**：完整信息 —— 三档窗口、余额、Key 的来源。
-//   * **会话标题栏的徽章**：一眼看到最紧的那档还剩多少，点开是同一份面板。
+// 一个落点：**会话标题栏的徽章**。一眼看到最紧的那档还剩多少，点开是完整
+// 面板（三档窗口、余额、Key 的来源）。设置里不再注册这个插件的页面。
 //
 // 手写 `__ModuleLoader__` 工厂、没有构建步骤：模块表里只有 React，而这里
 // 需要的也只有 React。所有数据来自 Host 半边的 `/api/dsh-clinepass-quota`，
@@ -412,15 +410,6 @@ window.__ModuleLoader__.load({
 				foot)
 		}
 
-		/** 设置页：标题 + 主体。 */
-		function SettingsSection() {
-			return h('div', { className: 'cpq' },
-				h('div', { className: 'cpq-head-main' },
-					h('div', { className: 'cpq-title' }, 'ClinePass 额度'),
-					h('div', { className: 'cpq-sub' }, '用 Cline API Key 查询订阅配额；Key 存进 DSH 凭据存储，页面只读回掩码。')),
-				h(QuotaPanel, null))
-		}
-
 		/** 会话标题栏的徽章：点开是同一份面板。 */
 		function HeaderQuotaBadge() {
 			const { useState, useEffect, useCallback } = react
@@ -512,9 +501,9 @@ window.__ModuleLoader__.load({
 		const inject = ['slots']
 
 		/**
-		 * 挂载两个落点。
+		 * 挂载会话标题栏的徽章。
 		 *
-		 * 各自 try/catch：缺标题栏座位的 shell 仍然应该拿到设置页，反之亦然。
+		 * 设置里不再注册页面：插件只在标题栏留一个入口，点开是完整面板。
 		 *
 		 * @param ctx - client 插件上下文。
 		 */
@@ -525,17 +514,6 @@ window.__ModuleLoader__.load({
 			}
 			installStyles()
 			if (ctx.slots === undefined || ctx.slots === null) return
-
-			try {
-				ctx.slots.inject('settings.section', () => ctx.slots.register({
-					name: 'settings.section',
-					id: 'clinepass-quota',
-					order: 62,
-					label: () => 'ClinePass 额度',
-				}, SettingsSection))
-			} catch (error) {
-				ctx.logger?.warn?.(`clinepass-quota: 设置页挂载失败：${error?.message ?? error}`)
-			}
 
 			try {
 				ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({
@@ -553,7 +531,6 @@ window.__ModuleLoader__.load({
 		exports.inject = inject
 		exports.apply = apply
 		exports.QuotaPanel = QuotaPanel
-		exports.SettingsSection = SettingsSection
 		exports.HeaderQuotaBadge = HeaderQuotaBadge
 		return module.exports
 	},

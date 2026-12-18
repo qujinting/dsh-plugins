@@ -7,7 +7,7 @@
 #                 接口，做 60 秒缓存与并发合并；注册 `clinepass_quota` 工具
 #                 和 `/api/dsh-clinepass-quota` 路由。
 #   client 半边 — lib/client.js，由 dsh-client-modules 按包的 `dsh.client`
-#                 声明加载，挂设置页与会话标题栏徽章。
+#                 声明加载，只在会话标题栏挂徽章（点开是完整面板）。
 #
 # profile 自己的 cordis.patch.yml 在本层之后生效，所以部署仍可覆盖这里的
 # 任何值（例如换 baseUrl、改 cacheSeconds、写死 apiKey）。

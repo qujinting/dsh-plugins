@@ -5,9 +5,10 @@
 ClinePass 是定额订阅，配额分三档滚动：**5 小时**、**周**、**月**。这个插件把
 `api.cline.bot` 的三组数字搬进 Harness：
 
-- **设置 → ClinePass 额度**：三档窗口的剩余百分比、进度条、重置倒计时、按量付费余额，以及 API Key 的录入与删除。
-- **会话标题栏徽章**：最紧的那一档还剩多少（≤25% 变黄、≤10% 变红），点开是同一份面板。
+- **会话标题栏徽章**：最紧的那一档还剩多少（≤25% 变黄、≤10% 变红），点开是完整面板 —— 三档窗口的剩余百分比、进度条、重置倒计时、按量付费余额与刷新。
 - **`clinepass_quota` 工具**：模型自己查，`refresh: true` 绕过缓存。
+
+设置里不再注册这个插件的页面，唯一 UI 入口就是标题栏徽章。
 
 Key 三种来源：`config.apiKey` → DSH 凭据存储里的 `CLINEPASS_API_KEY` / `CLINE_API_KEY`
 （与其它插件共用同一把）→ 插件目录下的只读 `data/credentials.json`。**插件不提供录入界面**，
@@ -23,7 +24,7 @@ Key 三种来源：`config.apiKey` → DSH 凭据存储里的 `CLINEPASS_API_KEY
 完整说明、全部配置项、接口与限制见 [docs/DETAIL.md](docs/DETAIL.md)。
 
 ```bash
-npm test                                            # 26 个用例：响应解析、存储优先级、缓存/并发/失败降级、apply 接线、客户端工厂
+npm test                                            # 29 个用例：响应解析、存储优先级、缓存/并发/失败降级、apply 接线、客户端工厂
 CLINEPASS_API_KEY=cpk_... node tools/check.mjs      # 不经 DSH，直接敲一次上游自检
 ```
 

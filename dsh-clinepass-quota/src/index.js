@@ -9,9 +9,9 @@
  *
  * 1. **查**：`QuotaService` 拿 API Key 去查 usage-limits / users/me / balance，
  *    60 秒内存缓存，并发请求合并成一次。
- * 2. **看**：Client 半边在设置里放一个「ClinePass 额度」页，并在会话标题栏放
- *    一个徽章按钮 —— 三档窗口的剩余百分比、重置时间、按量付费余额都在里面，
- *    还带 API Key 的录入与刷新。
+ * 2. **看**：Client 半边在会话标题栏放一个徽章按钮，点开是完整面板 ——
+ *    三档窗口的剩余百分比、重置时间、按量付费余额与刷新都在里面。
+ *    设置里不注册入口。
  * 3. **问**：Host 半边注册 `clinepass_quota` 工具，模型能自己查，并且和界面
  *    走同一个 `state()`，两边不会给出不同的数字。
  *
@@ -66,11 +66,11 @@ export function apply(ctx, config) {
 		})
 	}
 
-	// webServer 是可选依赖：没有它，工具仍然可用，只是没有设置页。
+	// webServer 是可选依赖：没有它，工具仍然可用，只是没有标题栏面板。
 	if (options.registerRoutes) {
 		ctx.inject(['webServer'], (webCtx) => {
 			if (webCtx.webServer === undefined || webCtx.webServer === null) {
-				ctx.logger?.warn?.('clinepass-quota: 没有 ctx.webServer，设置页与标题栏按钮不可用（工具仍可用）')
+				ctx.logger?.warn?.('clinepass-quota: 没有 ctx.webServer，标题栏面板不可用（工具仍可用）')
 				return
 			}
 			webCtx.effect(() => registerRoutes(webCtx, service), 'clinepass-quota.routes()')

@@ -4,7 +4,7 @@
  * ## key 从哪来
  *
  * DSH 的凭据服务（`ctx.credentials`）才是这个安装里存放 API Key 的地方：
- * 设置页写进去、按名字解析、轮换后下一次读取就生效。所以解析顺序是
+ * 在 DSH 凭据里配一次、按名字解析、轮换后下一次读取就生效。所以解析顺序是
  *
  * 1. `config.apiKey` —— 组合条目里写死的值，显式胜于一切；
  * 2. `ctx.credentials.resolve(name)` —— 依次试 `CLINEPASS_API_KEY`、
@@ -15,7 +15,7 @@
  *
  * ## 缓存
  *
- * 设置页和标题栏徽章会在挂载时各自读一次，用户也可能连点刷新，而上游是每
+ * 标题栏徽章和它弹出的面板会在挂载时各自读一次，用户也可能连点刷新，而上游是每
  * 5 小时才动一次的配额。默认 60 秒窗口（`config.cacheSeconds`）。同一时刻
  * 只有一个真实请求在飞，后来者拿到同一个 Promise。
  *
@@ -25,7 +25,7 @@
 import { QuotaAuthError, fetchSnapshot } from './api.js'
 import { maskKey, resolveKey } from './store.js'
 
-/** 凭据服务不可用时的兜底名字，保证设置页的「保存」总有地方写。 */
+/** 凭据名列表为空时的兜底名字，保证解析链总有一个候选。 */
 const FALLBACK_REF = 'CLINEPASS_API_KEY'
 
 /**
@@ -119,7 +119,7 @@ export class QuotaService {
 			return {
 				configured: false,
 				source: 'missing',
-				sourceDetail: `未配置（可写在 config.apiKey、凭据 ${this.refs.join(' / ')} 或设置页）`,
+				sourceDetail: `未配置（可写在 config.apiKey 或 DSH 凭据 ${this.refs.join(' / ')}）`,
 				mask: '',
 			}
 		}

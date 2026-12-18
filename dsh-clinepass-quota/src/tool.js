@@ -1,7 +1,7 @@
 /**
  * 模型侧入口：`clinepass_quota`。
  *
- * 同一个操作两个调用者（工具与设置页），实现只有 `QuotaService.state()` 一处，
+ * 同一个操作两个调用者（工具与标题栏面板），实现只有 `QuotaService.state()` 一处，
  * 参数含义也一致 —— 见 references/user-actions.md。工具名、参数与返回的形状
  * 都刻意窄：一个布尔开关，加一份结构化快照 + 一段可直接读的文本。
  *
@@ -40,8 +40,8 @@ export function clinepassQuotaTool({ toolName, service, options }) {
 			'用法：直接调用即可；缓存默认 60 秒，需要绕过缓存拿最新值时传 `refresh: true`。',
 			'ClinePass 是 $9.99/月的定额订阅，配额按窗口滚动，与按量付费余额是两套：余额为 0 不等于订阅到期。',
 			`没有 ClinePass 订阅的 API Key 会返回 404，工具会明确说明「该账户没有订阅」，此时不要反复重试。`,
-			'需要用户配置 key 时，指向 设置 → ClinePass 额度（也可写在 config.apiKey 或 DSH 凭据 ',
-			`${options.apiKeyEnv.join(' / ')}）。`,
+			'需要用户配置 key 时，指向 DSH 凭据（也可写在 config.apiKey）：',
+			`${options.apiKeyEnv.join(' / ')}。`,
 		].join(''),
 		parameters: {
 			type: 'object',
@@ -133,7 +133,7 @@ function renderResult(value) {
 		const lines = ['ClinePass 额度查询失败。']
 		if (value.error !== undefined) lines.push(`原因：${value.error}`)
 		if (value.keySource !== undefined) lines.push(`Key 来源：${value.keySource}`)
-		lines.push('请让用户在 设置 → ClinePass 额度 里配置 API Key（或在 app.cline.bot 的 Settings → API Keys 新建）。')
+		lines.push('请让用户在 DSH 凭据里配置对应的 API Key（或在 app.cline.bot 的 Settings → API Keys 新建）。')
 		return lines.join('\n')
 	}
 

@@ -1,7 +1,7 @@
 {
   "name": "dsh-clinepass-quota",
   "version": "0.1.0",
-  "description": "DSH 插件：用 Cline API Key 查询 ClinePass 订阅的剩余额度（5 小时 / 周 / 月三档滚动配额 + 按量付费余额），提供设置页、会话标题栏徽章与 clinepass_quota 工具。",
+  "description": "DSH 插件：用 Cline API Key 查询 ClinePass 订阅的剩余额度（5 小时 / 周 / 月三档滚动配额 + 按量付费余额），提供会话标题栏徽章与 clinepass_quota 工具。",
   "type": "module",
   "main": "src/index.js",
   "exports": {
