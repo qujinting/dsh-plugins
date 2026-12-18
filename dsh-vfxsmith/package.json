@@ -1,0 +1,31 @@
+{
+  "name": "dsh-vfxsmith",
+  "version": "0.1.0",
+  "description": "DSH plugin: the VfxSmith pixel-VFX MCP server (OAuth 2.0 + Streamable HTTP) behind a bundled local stdio bridge, so the agent can search the free effect library, generate and refine custom effects, and export sprite sheets or Godot scenes.",
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bridge/**/*.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

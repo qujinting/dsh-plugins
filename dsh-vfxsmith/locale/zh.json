@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "VfxSmith 像素特效",
+    "description": "通过插件自带的 OAuth 桥接连接 VfxSmith MCP 服务器，把远端工具发布为 mcp__vfxsmith__*，可检索免费像素特效库、生成与精修自定义特效，并导出精灵图集或 Godot 场景。生成会消耗 VfxSmith 额度，上限由你在浏览器授权时决定。",
+    "detail": "docs/DETAIL.md"
+  }
+}

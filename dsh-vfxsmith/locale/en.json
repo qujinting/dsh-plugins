@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "VfxSmith pixel VFX",
+    "description": "Connects the VfxSmith MCP server through a bundled OAuth bridge, publishing its tools as mcp__vfxsmith__* so the agent can search the free pixel effect library, generate and refine custom effects, and export sprite sheets or Godot scenes. Generation spends VfxSmith credits within the ceiling you approve in the browser.",
+    "detail": "docs/DETAIL.md"
+  }
+}

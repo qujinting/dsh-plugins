@@ -1,0 +1,6 @@
+# Dependencies installed by the plugin manager during a local install.
+node_modules/
+
+# Scratch output and runtime data; never part of the plugin.
+.dsh/
+*.log

@@ -1,0 +1,30 @@
+# dsh-vfxsmith bundle layer.
+#
+# One effect: mount the generic MCP bridge on the VfxSmith server.
+#
+# VfxSmith speaks Streamable HTTP with OAuth 2.0 (dynamic client registration,
+# PKCE, browser consent), which `@deepseek-ai/dsh-mcp-client` deliberately does
+# not implement. `bridge/proxy.mjs` closes exactly that gap and ships inside this
+# package: it is a stdio-to-HTTP proxy written against Node built-ins only, so the
+# plugin declares no third-party runtime dependency and references no host-local
+# script or checkout. The path resolves through the profile junction
+# (`node_modules/dsh-vfxsmith` → this directory), so it stays valid on any machine.
+#
+# `serverName: vfxsmith` publishes the remote tools as `mcp__vfxsmith__<tool>`.
+# The profile's own cordis.patch.yml is applied after this layer, so a
+# deployment can still override the endpoint, raise `toolCallTimeoutMs`, or set
+# `failOnStartupError: true` to make a broken grant block activation.
+
+- insert:
+    - id: vfxsmith-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: vfxsmith
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.env.DSH_PROFILE_DIR + '/node_modules/dsh-vfxsmith/bridge/proxy.mjs'
+          - 'https://vfxsmith.com/mcp'
+        toolCallTimeoutMs: 120000
+        startupTimeoutMs: 60000
+        failOnStartupError: false
